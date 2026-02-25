@@ -1,0 +1,38 @@
+package University.com.controller;
+
+import University.com.service.CourseService;
+import University.com.service.DepartmentService;
+import University.com.service.LecturerService;
+import University.com.service.StudentService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class HomeController {
+
+    private final DepartmentService departmentService;
+    private final StudentService studentService;
+    private final LecturerService lecturerService;
+    private final CourseService courseService;
+
+    @Autowired
+    public HomeController(DepartmentService departmentService, StudentService studentService,
+                          LecturerService lecturerService, CourseService courseService) {
+        this.departmentService = departmentService;
+        this.studentService = studentService;
+        this.lecturerService = lecturerService;
+        this.courseService = courseService;
+    }
+
+    @GetMapping("/")
+    public String home(Model model) {
+        model.addAttribute("departmentCount", departmentService.findAll().size());
+        model.addAttribute("studentCount", studentService.findAll().size());
+        model.addAttribute("lecturerCount", lecturerService.findAll().size());
+        model.addAttribute("courseCount", courseService.findAll().size());
+        return "index";
+    }
+}
+

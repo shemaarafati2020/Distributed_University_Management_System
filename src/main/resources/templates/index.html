@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Home - University MS')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-4">
+    <!-- Hero Section -->
+    <div class="p-5 mb-4 bg-dark text-white rounded-3">
+        <div class="container-fluid py-3">
+            <h1 class="display-5 fw-bold"><i class="bi bi-mortarboard-fill"></i> University Management System</h1>
+            <p class="col-md-8 fs-5">A distributed system for managing departments, students, lecturers, and courses efficiently.</p>
+        </div>
+    </div>
+
+    <!-- Dashboard Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="bi bi-building display-4 text-primary"></i>
+                    <h5 class="card-title mt-3">Departments</h5>
+                    <p class="display-6 fw-bold text-primary" th:text="${departmentCount}">0</p>
+                    <a th:href="@{/departments}" class="btn btn-primary">Manage <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="bi bi-people display-4 text-success"></i>
+                    <h5 class="card-title mt-3">Students</h5>
+                    <p class="display-6 fw-bold text-success" th:text="${studentCount}">0</p>
+                    <a th:href="@{/students}" class="btn btn-success">Manage <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="bi bi-person-workspace display-4 text-warning"></i>
+                    <h5 class="card-title mt-3">Lecturers</h5>
+                    <p class="display-6 fw-bold text-warning" th:text="${lecturerCount}">0</p>
+                    <a th:href="@{/lecturers}" class="btn btn-warning">Manage <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="bi bi-book display-4 text-info"></i>
+                    <h5 class="card-title mt-3">Courses</h5>
+                    <p class="display-6 fw-bold text-info" th:text="${courseCount}">0</p>
+                    <a th:href="@{/courses}" class="btn btn-info">Manage <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
+
