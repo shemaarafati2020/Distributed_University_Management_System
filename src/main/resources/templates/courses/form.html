@@ -1,76 +1,97 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Course Form - University MS')}"></head>
+<head th:replace="~{fragments/layout :: head('Course Form - University CMS')}"></head>
 <body>
-<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<nav th:replace="~{fragments/layout :: sidebar}"></nav>
 
-<div class="container mt-4">
+<div class="main-content">
+    <div class="page-header">
+        <h2><i class="bi bi-journal-bookmark-fill" style="color:#4fc3f7;margin-right:8px;"></i>
+            <span th:text="${course.id != null ? 'Edit Course' : 'Add New Course'}"></span>
+        </h2>
+    </div>
+
     <div class="row justify-content-center">
-        <div class="col-md-10">
-            <div class="card">
-                <div class="card-header bg-info text-white">
-                    <h4 class="mb-0">
-                        <i class="bi bi-book"></i>
-                        <span th:text="${course.id != null ? 'Edit Course' : 'Add New Course'}"></span>
-                    </h4>
+        <div class="col-lg-9">
+            <div class="card anim-fade-in" style="box-shadow: 0 8px 32px rgba(0,0,0,.08); border: 1px solid var(--border-color);">
+                <div class="card-header bg-info text-white" style="border-radius: 14px 14px 0 0 !important; padding: 1.5rem 1.75rem; background: linear-gradient(135deg, #0277bd, #0288d1) !important;">
+                    <h5 class="mb-0 d-flex align-items-center"><i class="bi bi-journal-bookmark-fill me-2"></i> Course Details</h5>
                 </div>
-                <div class="card-body">
-                    <form th:action="@{/courses/save}" th:object="${course}" method="post">
+                <div class="card-body p-4 p-lg-5" style="background: var(--bg-surface);">
+                    <form th:action="@{/courses/save}" th:object="${course}" method="post" novalidate>
                         <input type="hidden" th:field="*{id}"/>
 
-                        <div class="row mb-3">
+                        <div class="row mb-4">
                             <div class="col-md-6">
-                                <label for="name" class="form-label">Course Name <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="name" th:field="*{name}"
-                                       th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'" placeholder="e.g. Data Structures">
-                                <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                                <div class="form-floating position-relative">
+                                    <i class="bi bi-book position-absolute start-0 top-50 translate-middle-y ms-3 text-muted" style="z-index: 11;"></i>
+                                    <input type="text" class="form-control ps-5" id="name" th:field="*{name}"
+                                           th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'" placeholder=" " style="height: 58px; border-radius: 12px; border: 2px solid var(--input-border); background: var(--input-bg); color: var(--text-body); font-size: 15px; transition: all .3s ease;">
+                                    <label for="name" class="form-label" style="left: 45px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 15px; transition: all .3s cubic-bezier(.4,0,.2,1);">Course Name <span class="text-danger">*</span></label>
+                                    <div class="invalid-feedback" style="font-size: 13px; margin-top: 6px;" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                                </div>
                             </div>
                             <div class="col-md-3">
-                                <label for="code" class="form-label">Course Code <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="code" th:field="*{code}"
-                                       th:classappend="${#fields.hasErrors('code')} ? 'is-invalid'" placeholder="e.g. CS201">
-                                <div class="invalid-feedback" th:if="${#fields.hasErrors('code')}" th:errors="*{code}"></div>
+                                <div class="form-floating position-relative">
+                                    <i class="bi bi-hash position-absolute start-0 top-50 translate-middle-y ms-3 text-muted" style="z-index: 11;"></i>
+                                    <input type="text" class="form-control ps-5" id="code" th:field="*{code}"
+                                           th:classappend="${#fields.hasErrors('code')} ? 'is-invalid'" placeholder=" " style="height: 58px; border-radius: 12px; border: 2px solid var(--input-border); background: var(--input-bg); color: var(--text-body); font-size: 15px; transition: all .3s ease;">
+                                    <label for="code" class="form-label" style="left: 45px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 15px; transition: all .3s cubic-bezier(.4,0,.2,1);">Course Code <span class="text-danger">*</span></label>
+                                    <div class="invalid-feedback" style="font-size: 13px; margin-top: 6px;" th:if="${#fields.hasErrors('code')}" th:errors="*{code}"></div>
+                                </div>
                             </div>
                             <div class="col-md-3">
-                                <label for="credits" class="form-label">Credits <span class="text-danger">*</span></label>
-                                <input type="number" class="form-control" id="credits" th:field="*{credits}" min="1"
-                                       th:classappend="${#fields.hasErrors('credits')} ? 'is-invalid'" placeholder="e.g. 3">
-                                <div class="invalid-feedback" th:if="${#fields.hasErrors('credits')}" th:errors="*{credits}"></div>
+                                <div class="form-floating position-relative">
+                                    <i class="bi bi-award position-absolute start-0 top-50 translate-middle-y ms-3 text-muted" style="z-index: 11;"></i>
+                                    <input type="number" class="form-control ps-5" id="credits" th:field="*{credits}" min="1"
+                                           th:classappend="${#fields.hasErrors('credits')} ? 'is-invalid'" placeholder=" " style="height: 58px; border-radius: 12px; border: 2px solid var(--input-border); background: var(--input-bg); color: var(--text-body); font-size: 15px; transition: all .3s ease;">
+                                    <label for="credits" class="form-label" style="left: 45px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 15px; transition: all .3s cubic-bezier(.4,0,.2,1);">Credits <span class="text-danger">*</span></label>
+                                    <div class="invalid-feedback" style="font-size: 13px; margin-top: 6px;" th:if="${#fields.hasErrors('credits')}" th:errors="*{credits}"></div>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="mb-3">
-                            <label for="description" class="form-label">Description</label>
-                            <textarea class="form-control" id="description" th:field="*{description}" rows="3"
-                                      th:classappend="${#fields.hasErrors('description')} ? 'is-invalid'"
-                                      placeholder="Brief description of the course"></textarea>
-                            <div class="invalid-feedback" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+                        <div class="form-floating mb-4 position-relative">
+                            <i class="bi bi-text-paragraph position-absolute start-0 top-3 ms-3 text-muted" style="z-index: 11;"></i>
+                            <textarea class="form-control ps-5" id="description" th:field="*{description}" rows="3"
+                                      th:classappend="${#fields.hasErrors('description')} ? 'is-invalid'" placeholder=" "
+                                      style="border-radius: 12px; border: 2px solid var(--input-border); background: var(--input-bg); color: var(--text-body); font-size: 15px; padding-top: 1.4rem; resize: vertical; min-height: 110px; transition: all .3s ease;"></textarea>
+                            <label for="description" class="form-label" style="left: 45px; top: 20px; color: var(--text-muted); font-size: 15px; transition: all .3s cubic-bezier(.4,0,.2,1);">Description</label>
+                            <div class="invalid-feedback" style="font-size: 13px; margin-top: 6px;" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
                         </div>
 
-                        <div class="row mb-3">
+                        <div class="row mb-5">
                             <div class="col-md-6">
-                                <label for="department" class="form-label">Department</label>
-                                <select class="form-select" id="department" th:field="*{department.id}">
-                                    <option value="">-- Select Department --</option>
-                                    <option th:each="dept : ${departments}" th:value="${dept.id}" th:text="${dept.name}"></option>
-                                </select>
+                                <div class="form-floating position-relative">
+                                    <i class="bi bi-building position-absolute start-0 top-50 translate-middle-y ms-3 text-muted" style="z-index: 11;"></i>
+                                    <select class="form-select ps-5" id="department" th:field="*{department.id}"
+                                            style="height: 58px; border-radius: 12px; border: 2px solid var(--input-border); background: var(--input-bg); color: var(--text-body); font-size: 15px; padding-top: 1.4rem; transition: all .3s ease;">
+                                        <option value="">-- Select Department --</option>
+                                        <option th:each="dept : ${departments}" th:value="${dept.id}" th:text="${dept.name}"></option>
+                                    </select>
+                                    <label for="department" class="form-label" style="left: 45px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 15px; transition: all .3s cubic-bezier(.4,0,.2,1);">Department</label>
+                                </div>
                             </div>
                             <div class="col-md-6">
-                                <label for="lecturer" class="form-label">Lecturer</label>
-                                <select class="form-select" id="lecturer" th:field="*{lecturer.id}">
-                                    <option value="">-- Select Lecturer --</option>
-                                    <option th:each="lect : ${lecturers}" th:value="${lect.id}"
-                                            th:text="${lect.firstName + ' ' + lect.lastName}"></option>
-                                </select>
+                                <div class="form-floating position-relative">
+                                    <i class="bi bi-person-video3 position-absolute start-0 top-50 translate-middle-y ms-3 text-muted" style="z-index: 11;"></i>
+                                    <select class="form-select ps-5" id="lecturer" th:field="*{lecturer.id}"
+                                            style="height: 58px; border-radius: 12px; border: 2px solid var(--input-border); background: var(--input-bg); color: var(--text-body); font-size: 15px; padding-top: 1.4rem; transition: all .3s ease;">
+                                        <option value="">-- Select Lecturer --</option>
+                                        <option th:each="lect : ${lecturers}" th:value="${lect.id}"
+                                                th:text="${lect.firstName + ' ' + lect.lastName}"></option>
+                                    </select>
+                                    <label for="lecturer" class="form-label" style="left: 45px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 15px; transition: all .3s cubic-bezier(.4,0,.2,1);">Lecturer</label>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="d-flex justify-content-between">
-                            <a th:href="@{/courses}" class="btn btn-secondary">
-                                <i class="bi bi-arrow-left"></i> Cancel
+                        <div class="d-flex justify-content-between align-items-center gap-3">
+                            <a th:href="@{/courses}" class="btn btn-lg btn-secondary px-4 py-2" style="border-radius: 10px; font-weight: 500; letter-spacing: .3px; transition: all .25s cubic-bezier(.4,0,.2,1);">
+                                <i class="bi bi-arrow-left me-2"></i> Cancel
                             </a>
-                            <button type="submit" class="btn btn-info">
-                                <i class="bi bi-check-circle"></i> Save Course
+                            <button type="submit" class="btn btn-lg btn-info px-4 py-2" style="border-radius: 10px; font-weight: 500; letter-spacing: .3px; background: linear-gradient(135deg, #0277bd, #0288d1); border: none; transition: all .25s cubic-bezier(.4,0,.2,1);">
+                                <i class="bi bi-check-circle me-2"></i> Save Course
                             </button>
                         </div>
                     </form>
@@ -78,13 +99,13 @@
             </div>
 
             <!-- Enrolled Students Section (only for edit) -->
-            <div th:if="${course.id != null}" class="card mt-4">
-                <div class="card-header bg-secondary text-white">
-                    <h5 class="mb-0"><i class="bi bi-people"></i> Enrolled Students</h5>
+            <div th:if="${course.id != null}" class="card mt-4 anim-fade-in" style="animation-delay:.2s; box-shadow: 0 8px 32px rgba(0,0,0,.08); border: 1px solid var(--border-color);">
+                <div class="card-header bg-secondary text-white" style="border-radius: 14px 14px 0 0 !important; background: linear-gradient(135deg, #37474f, #455a64) !important;">
+                    <h5 class="mb-0 d-flex align-items-center"><i class="bi bi-people-fill me-2"></i> Enrolled Students</h5>
                 </div>
-                <div class="card-body">
+                <div class="card-body" style="background: var(--bg-surface);">
                     <div class="table-responsive" th:if="${course.students != null && !course.students.isEmpty()}">
-                        <table class="table table-sm table-hover">
+                        <table class="table table-sm table-hover mb-0">
                             <thead>
                                 <tr>
                                     <th>#</th>
@@ -103,7 +124,8 @@
                                     <td>
                                         <a th:href="@{/courses/{cid}/remove/{sid}(cid=${course.id}, sid=${student.id})}"
                                            class="btn btn-sm btn-outline-danger"
-                                           onclick="return confirm('Remove this student from the course?')">
+                                           onclick="return confirm('Remove this student from the course?')"
+                                           style="border-radius: 8px; transition: all .25s cubic-bezier(.4,0,.2,1);">
                                             <i class="bi bi-x-circle"></i> Remove
                                         </a>
                                     </td>
@@ -111,22 +133,24 @@
                             </tbody>
                         </table>
                     </div>
-                    <p th:if="${course.students == null || course.students.isEmpty()}" class="text-muted text-center py-3">
+                    <p th:if="${course.students == null || course.students.isEmpty()}" class="text-muted text-center py-4">
                         No students enrolled in this course yet.
                     </p>
 
                     <!-- Enroll Student Form -->
                     <hr>
-                    <h6>Enroll a Student</h6>
+                    <h6 class="mb-3">Enroll a Student</h6>
                     <form th:action="@{/courses/{cid}/enroll/{sid}(cid=${course.id}, sid=0)}" method="post" id="enrollForm">
                         <div class="input-group">
-                            <select class="form-select" id="studentToEnroll">
+                            <select class="form-select" id="studentToEnroll"
+                                    style="border-radius: 12px 0 0 12px; border: 2px solid var(--input-border); background: var(--input-bg); color: var(--text-body); font-size: 15px; padding: 0.75rem 1rem; transition: all .3s ease;">
                                 <option value="">-- Select Student --</option>
                                 <option th:each="s : ${students}" th:value="${s.id}"
                                         th:text="${s.fullName + ' (' + s.registrationNumber + ')'}"></option>
                             </select>
-                            <button type="button" class="btn btn-outline-success" onclick="enrollStudent()">
-                                <i class="bi bi-plus-circle"></i> Enroll
+                            <button type="button" class="btn btn-success" onclick="enrollStudent()"
+                                    style="border-radius: 0 12px 12px 0; border: none; background: linear-gradient(135deg, #2e7d32, #388e3c); font-weight: 500; letter-spacing: .3px; transition: all .25s cubic-bezier(.4,0,.2,1);">
+                                <i class="bi bi-plus-circle me-1"></i> Enroll
                             </button>
                         </div>
                     </form>
@@ -149,6 +173,34 @@
         </div>
     </div>
 </div>
+
+<style>
+.form-floating > .form-control:focus ~ label, .form-floating > .form-control:not(:placeholder-shown) ~ label, .form-floating > .form-select:focus ~ label, .form-floating > .form-select:not([value=""]) ~ label {
+    transform: translateY(-1.5rem) scale(.85);
+    left: 45px;
+    color: var(--accent);
+}
+.form-floating > .form-control:focus, .form-floating > .form-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(var(--accent-rgb),.12);
+}
+.form-floating > .form-control.is-invalid:focus, .form-floating > .form-select.is-invalid:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 4px rgba(220,53,69,.12);
+}
+.form-floating > .form-control.is-invalid, .form-floating > .form-select.is-invalid {
+    border-color: #dc3545;
+}
+.form-floating > .is-invalid ~ label {
+    color: #dc3545;
+}
+.form-floating > .form-control:focus ~ i, .form-floating > .form-select:focus ~ i {
+    color: var(--accent);
+}
+.form-floating > .is-invalid ~ i {
+    color: #dc3545;
+}
+</style>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
