@@ -1,57 +1,102 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Home - University MS')}"></head>
+<head th:replace="~{fragments/layout :: head('Dashboard - University CMS')}"></head>
 <body>
-<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<nav th:replace="~{fragments/layout :: sidebar}"></nav>
 
-<div class="container mt-4">
-    <!-- Hero Section -->
-    <div class="p-5 mb-4 bg-dark text-white rounded-3">
-        <div class="container-fluid py-3">
-            <h1 class="display-5 fw-bold"><i class="bi bi-mortarboard-fill"></i> University Management System</h1>
-            <p class="col-md-8 fs-5">A distributed system for managing departments, students, lecturers, and courses efficiently.</p>
+<div class="main-content">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h2><i class="bi bi-grid-1x2-fill" style="color:#4fc3f7;margin-right:8px;"></i> Dashboard</h2>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-xl-3 col-md-6">
+            <a th:href="@{/students}" class="stat-card bg-stat-green anim-fade-in anim-stagger-1">
+                <div class="stat-icon"><i class="bi bi-mortarboard-fill"></i></div>
+                <div class="stat-label">Students:</div>
+                <div class="stat-value" th:text="${studentCount}">0</div>
+            </a>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <a th:href="@{/departments}" class="stat-card bg-stat-blue anim-fade-in anim-stagger-2">
+                <div class="stat-icon"><i class="bi bi-grid-3x3-gap-fill"></i></div>
+                <div class="stat-label">Departments</div>
+                <div class="stat-value" th:text="${departmentCount}">0</div>
+            </a>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <a th:href="@{/lecturers}" class="stat-card bg-stat-orange anim-fade-in anim-stagger-3">
+                <div class="stat-icon"><i class="bi bi-person-video3"></i></div>
+                <div class="stat-label">Lecturers</div>
+                <div class="stat-value" th:text="${lecturerCount}">0</div>
+            </a>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <a th:href="@{/courses}" class="stat-card bg-stat-purple anim-fade-in anim-stagger-4">
+                <div class="stat-icon"><i class="bi bi-journal-bookmark-fill"></i></div>
+                <div class="stat-label">Courses</div>
+                <div class="stat-value" th:text="${courseCount}">0</div>
+            </a>
         </div>
     </div>
 
-    <!-- Dashboard Cards -->
-    <div class="row g-4 mb-4">
-        <div class="col-md-3">
-            <div class="card text-center h-100">
+    <!-- Bottom Section: Recent Enrollments + Quick Actions -->
+    <div class="row g-4">
+        <!-- Recent Enrollments -->
+        <div class="col-lg-8">
+            <div class="card anim-fade-in" style="animation-delay:.35s;">
                 <div class="card-body">
-                    <i class="bi bi-building display-4 text-primary"></i>
-                    <h5 class="card-title mt-3">Departments</h5>
-                    <p class="display-6 fw-bold text-primary" th:text="${departmentCount}">0</p>
-                    <a th:href="@{/departments}" class="btn btn-primary">Manage <i class="bi bi-arrow-right"></i></a>
+                    <h5 class="mb-3" style="font-weight:700;color:#2c3e50;">
+                        <i class="bi bi-clock-history" style="color:#4fc3f7;margin-right:6px;"></i> Recent Enrollments
+                    </h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Reg Number</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Email</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="student, iter : ${recentStudents}" th:if="${iter.index < 6}">
+                                    <td><span class="badge bg-primary" th:text="${student.registrationNumber}"></span></td>
+                                    <td th:text="${student.fullName}"></td>
+                                    <td th:text="${student.department != null ? student.department.name : 'N/A'}"></td>
+                                    <td th:text="${student.email}"></td>
+                                </tr>
+                                <tr th:if="${recentStudents == null || recentStudents.isEmpty()}">
+                                    <td colspan="4" class="text-center text-muted py-4">No students registered yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card text-center h-100">
+
+        <!-- Quick Actions -->
+        <div class="col-lg-4">
+            <div class="card anim-fade-in" style="animation-delay:.45s;">
                 <div class="card-body">
-                    <i class="bi bi-people display-4 text-success"></i>
-                    <h5 class="card-title mt-3">Students</h5>
-                    <p class="display-6 fw-bold text-success" th:text="${studentCount}">0</p>
-                    <a th:href="@{/students}" class="btn btn-success">Manage <i class="bi bi-arrow-right"></i></a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="card text-center h-100">
-                <div class="card-body">
-                    <i class="bi bi-person-workspace display-4 text-warning"></i>
-                    <h5 class="card-title mt-3">Lecturers</h5>
-                    <p class="display-6 fw-bold text-warning" th:text="${lecturerCount}">0</p>
-                    <a th:href="@{/lecturers}" class="btn btn-warning">Manage <i class="bi bi-arrow-right"></i></a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="card text-center h-100">
-                <div class="card-body">
-                    <i class="bi bi-book display-4 text-info"></i>
-                    <h5 class="card-title mt-3">Courses</h5>
-                    <p class="display-6 fw-bold text-info" th:text="${courseCount}">0</p>
-                    <a th:href="@{/courses}" class="btn btn-info">Manage <i class="bi bi-arrow-right"></i></a>
+                    <h5 class="mb-3" style="font-weight:700;color:#2c3e50;">
+                        <i class="bi bi-lightning-fill" style="color:#ffa726;margin-right:6px;"></i> Quick Actions
+                    </h5>
+                    <a th:href="@{/students/new}" class="quick-action-btn">
+                        <i class="bi bi-person-plus-fill"></i> Register New Student
+                    </a>
+                    <a th:href="@{/courses/new}" class="quick-action-btn">
+                        <i class="bi bi-journal-plus"></i> Create New Course
+                    </a>
+                    <a th:href="@{/departments/new}" class="quick-action-btn">
+                        <i class="bi bi-building-add"></i> Add Department
+                    </a>
+                    <a th:href="@{/lecturers/new}" class="quick-action-btn">
+                        <i class="bi bi-person-workspace"></i> Add Lecturer
+                    </a>
                 </div>
             </div>
         </div>

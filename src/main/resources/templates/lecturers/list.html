@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Lecturers - University MS')}"></head>
+<head th:replace="~{fragments/layout :: head('Lecturers - University CMS')}"></head>
 <body>
-<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<nav th:replace="~{fragments/layout :: sidebar}"></nav>
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2><i class="bi bi-person-workspace"></i> Lecturers</h2>
+<div class="main-content">
+    <div class="page-header d-flex justify-content-between align-items-center">
+        <h2><i class="bi bi-person-video3" style="color:#4fc3f7;margin-right:8px;"></i> Lecturers</h2>
         <a th:href="@{/lecturers/new}" class="btn btn-warning">
             <i class="bi bi-plus-circle"></i> Add Lecturer
         </a>
@@ -21,10 +21,10 @@
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
 
-    <div class="card">
+    <div class="card anim-fade-in">
         <div class="card-body">
             <div class="table-responsive">
-                <table class="table table-hover">
+                <table class="table table-hover mb-0">
                     <thead>
                         <tr>
                             <th>#</th>
