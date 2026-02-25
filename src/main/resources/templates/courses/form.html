@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Course Form - University MS')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-book"></i>
+                        <span th:text="${course.id != null ? 'Edit Course' : 'Add New Course'}"></span>
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/courses/save}" th:object="${course}" method="post">
+                        <input type="hidden" th:field="*{id}"/>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="name" class="form-label">Course Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="name" th:field="*{name}"
+                                       th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'" placeholder="e.g. Data Structures">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="code" class="form-label">Course Code <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="code" th:field="*{code}"
+                                       th:classappend="${#fields.hasErrors('code')} ? 'is-invalid'" placeholder="e.g. CS201">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('code')}" th:errors="*{code}"></div>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="credits" class="form-label">Credits <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control" id="credits" th:field="*{credits}" min="1"
+                                       th:classappend="${#fields.hasErrors('credits')} ? 'is-invalid'" placeholder="e.g. 3">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('credits')}" th:errors="*{credits}"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" id="description" th:field="*{description}" rows="3"
+                                      th:classappend="${#fields.hasErrors('description')} ? 'is-invalid'"
+                                      placeholder="Brief description of the course"></textarea>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="department" class="form-label">Department</label>
+                                <select class="form-select" id="department" th:field="*{department.id}">
+                                    <option value="">-- Select Department --</option>
+                                    <option th:each="dept : ${departments}" th:value="${dept.id}" th:text="${dept.name}"></option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="lecturer" class="form-label">Lecturer</label>
+                                <select class="form-select" id="lecturer" th:field="*{lecturer.id}">
+                                    <option value="">-- Select Lecturer --</option>
+                                    <option th:each="lect : ${lecturers}" th:value="${lect.id}"
+                                            th:text="${lect.firstName + ' ' + lect.lastName}"></option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a th:href="@{/courses}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-info">
+                                <i class="bi bi-check-circle"></i> Save Course
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Enrolled Students Section (only for edit) -->
+            <div th:if="${course.id != null}" class="card mt-4">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0"><i class="bi bi-people"></i> Enrolled Students</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive" th:if="${course.students != null && !course.students.isEmpty()}">
+                        <table class="table table-sm table-hover">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Reg. Number</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="student, iter : ${course.students}">
+                                    <td th:text="${iter.index + 1}"></td>
+                                    <td th:text="${student.registrationNumber}"></td>
+                                    <td th:text="${student.fullName}"></td>
+                                    <td th:text="${student.email}"></td>
+                                    <td>
+                                        <a th:href="@{/courses/{cid}/remove/{sid}(cid=${course.id}, sid=${student.id})}"
+                                           class="btn btn-sm btn-outline-danger"
+                                           onclick="return confirm('Remove this student from the course?')">
+                                            <i class="bi bi-x-circle"></i> Remove
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p th:if="${course.students == null || course.students.isEmpty()}" class="text-muted text-center py-3">
+                        No students enrolled in this course yet.
+                    </p>
+
+                    <!-- Enroll Student Form -->
+                    <hr>
+                    <h6>Enroll a Student</h6>
+                    <form th:action="@{/courses/{cid}/enroll/{sid}(cid=${course.id}, sid=0)}" method="post" id="enrollForm">
+                        <div class="input-group">
+                            <select class="form-select" id="studentToEnroll">
+                                <option value="">-- Select Student --</option>
+                                <option th:each="s : ${students}" th:value="${s.id}"
+                                        th:text="${s.fullName + ' (' + s.registrationNumber + ')'}"></option>
+                            </select>
+                            <button type="button" class="btn btn-outline-success" onclick="enrollStudent()">
+                                <i class="bi bi-plus-circle"></i> Enroll
+                            </button>
+                        </div>
+                    </form>
+                    <script th:inline="javascript">
+                        function enrollStudent() {
+                            var studentId = document.getElementById('studentToEnroll').value;
+                            if (studentId) {
+                                var courseId = [[${course.id}]];
+                                var form = document.getElementById('enrollForm');
+                                form.action = '/courses/' + courseId + '/enroll/' + studentId;
+                                form.submit();
+                            } else {
+                                alert('Please select a student to enroll.');
+                            }
+                        }
+                    </script>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
+
